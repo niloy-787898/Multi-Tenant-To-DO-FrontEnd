@@ -1,0 +1,65 @@
+<div style="max-width: 980px; margin: 0 auto; padding: 24px 16px;">
+  <div style="display:flex; gap:12px; align-items:center; margin-bottom: 14px;">
+    <mat-form-field appearance="outline" style="flex:1;">
+      <mat-label>Search</mat-label>
+      <input matInput [formControl]="searchCtrl" placeholder="Search by title..." />
+    </mat-form-field>
+
+    <button mat-raised-button color="primary" (click)="openCreate()">
+      <mat-icon>add</mat-icon>
+      New
+    </button>
+  </div>
+
+  <mat-card>
+    <mat-progress-bar *ngIf="loading" mode="indeterminate"></mat-progress-bar>
+
+    <table mat-table [dataSource]="items" style="width:100%;">
+      <ng-container matColumnDef="title">
+        <th mat-header-cell *matHeaderCellDef>Title</th>
+        <td mat-cell *matCellDef="let t">{{ t.title }}</td>
+      </ng-container>
+      <ng-container matColumnDef="description">
+        <th mat-header-cell *matHeaderCellDef>Description</th>
+        <td mat-cell *matCellDef="let t">{{ t.description }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="completed">
+        <th mat-header-cell *matHeaderCellDef>Done</th>
+        <td mat-cell *matCellDef="let t">
+          <mat-checkbox
+            [checked]="t.isCompleted"
+            (change)="toggleCompleted(t)">
+          </mat-checkbox>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="createdAt">
+        <th mat-header-cell *matHeaderCellDef>Created</th>
+        <td mat-cell *matCellDef="let t">{{ t.createdAt | date:'medium' }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef style="width:170px;">Actions</th>
+        <td mat-cell *matCellDef="let t">
+          <button mat-button (click)="openEdit(t)">Edit</button>
+          <button mat-button color="warn" (click)="remove(t)">Delete</button>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+    </table>
+
+    <div *ngIf="!loading && items.length === 0" style="padding: 14px; opacity: .7;">
+      No todos found.
+    </div>
+
+    <mat-paginator
+      [length]="total"
+      [pageSize]="limit"
+      [pageSizeOptions]="[5,10,20,50]"
+      (page)="onPage($event)">
+    </mat-paginator>
+  </mat-card>
+</div>

@@ -1,0 +1,23 @@
+<div class="shell">
+    <mat-toolbar color="primary" class="toolbar">
+      <span class="brand" routerLink="/todos" style="cursor:pointer;">Todo MT</span>
+      <span class="spacer"></span>
+
+      <button mat-button routerLink="/todos">Todos</button>
+
+      <button mat-button *ngIf="!tokens.isLoggedIn()" routerLink="/auth/login">Login</button>
+      <button mat-button *ngIf="!tokens.isLoggedIn()" routerLink="/auth/register">Register</button>
+
+      <button mat-button *ngIf="tokens.isLoggedIn()" (click)="logout()">
+        Logout
+      </button>
+    </mat-toolbar>
+
+    <main class="content">
+      <router-outlet></router-outlet>
+    </main>
+
+    <footer class="footer">
+      <span>© {{ year }} Todo MT • Schema-per-tenant</span>
+    </footer>
+  </div>
